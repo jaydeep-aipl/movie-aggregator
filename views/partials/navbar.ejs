@@ -1,0 +1,50 @@
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="/" class="logo">CineGuru</a>
+
+    <nav class="nav-links">
+      <div class="dropdown">
+        <span>Movies ▾</span>
+        <div class="dropdown-menu">
+          <a href="/movies/popular">Popular</a>
+          <a href="/movies/now-playing">Now Playing</a>
+          <a href="/movies/upcoming">Upcoming</a>
+          <a href="/movies/top-rated">Top Rated</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <span>TV Shows ▾</span>
+        <div class="dropdown-menu">
+          <a href="/tv/popular">Popular</a>
+          <a href="/tv/airing-today">Airing Today</a>
+          <a href="/tv/on-the-air">On TV</a>
+          <a href="/tv/top-rated">Top Rated</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <span>People ▾</span>
+        <div class="dropdown-menu">
+          <a href="/people/popular">Popular People</a>
+        </div>
+      </div>
+
+      <div class="dropdown">
+        <span>More ▾</span>
+        <div class="dropdown-menu">
+          <a href="/discussions">Discussions</a>
+          <a href="/leaderboard">Leaderboard</a>
+          <a href="/support">Support</a>
+          <a href="/api">API</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="search-box">
+      <form action="/search">
+        <input type="text" name="q" placeholder="Search movies, TV, people..." />
+      </form>
+    </div>
+  </div>
+</header>

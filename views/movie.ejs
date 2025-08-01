@@ -1,0 +1,34 @@
+
+<div class="detail">
+  <div class="left">
+    <% if (movie.poster_path) { %>
+      <img class="poster-large" src="https://image.tmdb.org/t/p/w500<%= movie.poster_path %>" alt="<%= movie.title %> poster" />
+    <% } %>
+  </div>
+  <div class="right">
+    <h1><%= movie.title %> (<%= movie.release_date ? movie.release_date.slice(0,4) : 'N/A' %>)</h1>
+    <div class="sub">Rating: ⭐ <%= movie.vote_average.toFixed(1) %> | Runtime: <%= movie.runtime || 'N/A' %> mins</div>
+    <div class="genres">
+      <% if (movie.genres) { %>
+        <% movie.genres.forEach(g => { %>
+          <span class="badge"><%= g.name %></span>
+        <% }) %>
+      <% } %>
+    </div>
+    <p class="overview"><%= movie.overview %></p>
+    <% if (movie.videos && movie.videos.results.length) { %>
+      <% const trailer = movie.videos.results.find(v => v.type === 'Trailer' && v.site === 'YouTube'); %>
+      <% if (trailer) { %>
+        <div class="video-wrapper">
+          <iframe width="560" height="315" src="https://www.youtube.com/embed/<%= trailer.key %>" title="Trailer" frameborder="0" allowfullscreen></iframe>
+        </div>
+      <% } %>
+    <% } %>
+    <div class="watch-section">
+      <h3>Watch on (official):</h3>
+      <div class="watch-links">
+        <span class="note">Official streaming integration बाद में जोड़ें</span>
+      </div>
+    </div>
+  </div>
+</div>

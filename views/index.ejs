@@ -1,0 +1,37 @@
+
+<h2><%= title %></h2>
+<div class="movies-grid" id="grid">
+  <% if (movies && movies.length) { %>
+    <% movies.forEach(m => { %>
+      <div class="movie-card">
+        <% if (m.media_type === 'person') { %>
+          <a href="#">
+            <img class="poster" src="<%= m.profile_path ? 'https://image.tmdb.org/t/p/w300' + m.profile_path : 'https://via.placeholder.com/300x450?text=No+Image' %>" alt="<%= m.name %> photo" />
+          </a>
+          <div class="info">
+            <div class="title"><%= m.name %></div>
+            <div class="meta"><span>Popularity: <%= m.popularity.toFixed(1) %></span></div>
+          </div>
+        <% } else { %>
+          <% const titleText = m.title || m.name; %>
+          <a href="<%= m.media_type === 'tv' ? '/tv/' + (m.id) : '/movie/' + (m.id) %>">
+            <img class="poster" src="<%= (m.poster_path || m.backdrop_path) ? 'https://image.tmdb.org/t/p/w300' + (m.poster_path || m.backdrop_path) : 'https://via.placeholder.com/300x450?text=No+Image' %>" alt="<%= titleText %> poster" />
+          </a>
+          <div class="info">
+            <div class="title"><%= titleText %></div>
+            <div class="meta">
+              <span><%= m.release_date ? m.release_date.slice(0,4) : (m.first_air_date ? m.first_air_date.slice(0,4) : 'N/A') %></span> • ⭐ <%= (m.vote_average || m.vote_rating || 0).toFixed(1) %>
+            </div>
+            <% if (m.media_type === 'movie') { %>
+              <a class="watch-btn" href="/movie/<%= m.id %>">Details</a>
+            <% } else if (m.media_type === 'tv') { %>
+              <a class="watch-btn" href="/tv/popular">Details</a>
+            <% } %>
+          </div>
+        <% } %>
+    </div>
+    <% }) %>
+  <% } else { %>
+    <div class="no-results">कोई रिजल्ट नहीं मिला।</div>
+  <% } %>
+</div>
